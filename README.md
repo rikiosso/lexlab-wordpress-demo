@@ -25,7 +25,7 @@ Open this link:
 
 ### 3.1 Read this first
 
-1. **Install it on its own WordPress site, never on the school's main site.** When the theme is switched on, it changes site-wide settings (listed in 3.3), including the site title. Use a fresh WordPress install for LexLab, or a separate subsite if the school runs WordPress Multisite.
+1. **Install it on its own WordPress site, never on the school's main site.** While it is active, the theme draws every page of the site in the LexLab design. Use a fresh WordPress install for LexLab, or a separate subsite if the school runs WordPress Multisite. (On a site that already has content, it leaves the site's settings alone, see 3.3, but it still takes over how every page looks.)
 2. **The zip is 49 MB.** Many hosts limit uploads to between 2 and 64 MB. If the upload in 3.2 A fails, raise `upload_max_filesize` and `post_max_size` above 60M for the install, or use method B or C.
 3. **Tested on** the latest WordPress with PHP 8.3. It uses no plugins and no database tables of its own.
 4. **Pretty links must work** on the server (Apache `mod_rewrite`, or the standard nginx rule for WordPress), because the theme switches them on.
@@ -50,13 +50,15 @@ wp theme install lexlab-theme.zip --activate
 
 ### 3.3 What happens when you activate it
 
-The theme sets the site up by itself.
+It always creates one WordPress Page for each page of the site (118 pages, the home page included). Activating it again never duplicates them.
 
-- It creates one WordPress Page for each page of the site (118 pages, the home page included). Activating it again never duplicates them.
+**On a brand-new WordPress** (no more than the default post and default page published), it also sets the site up by itself.
 - It sets the home page to the LexLab home page.
 - It sets the site title to **LexLab** and the tagline to **UC Law San Francisco**.
 - It sets links to the "Post name" style (`/events/`, `/people/`).
-- It deletes WordPress's default **Sample Page**, if it is there.
+- It deletes WordPress's default **Sample Page**.
+
+**On a site that already has content**, it changes none of those settings. It shows the administrator a notice instead, saying to set the home page to "Home" in **Settings → Reading** and the link style to "Post name" in **Settings → Permalinks**.
 
 ### 3.4 Check it worked
 
