@@ -52,7 +52,7 @@ wp theme install lexlab-theme.zip --activate
 
 It always creates one WordPress Page for each page of the site (118 pages, the home page included). Activating it again never duplicates them.
 
-**On a brand-new WordPress** (no more than the default post and default page published), it also sets the site up by itself.
+**On a brand-new WordPress** (nothing on it but WordPress's own sample post and Sample Page, in any status, drafts and private posts included), it also sets the site up, once only. Activating it again later never resets anything you have changed since.
 - It sets the home page to the LexLab home page.
 - It sets the site title to **LexLab** and the tagline to **UC Law San Francisco**.
 - It sets links to the "Post name" style (`/events/`, `/people/`).
@@ -62,7 +62,9 @@ It always creates one WordPress Page for each page of the site (118 pages, the h
 
 ### 3.4 Check it worked
 
-Open the home page. The LexLab film plays as you scroll, and the menu (Events, Certifications, Research, People) sits at the top. Then open `/events/` and `/people/`.
+If you installed from the command line (WP-CLI) or by SFTP, first open wp-admin once, go to **Settings → Permalinks** and press **Save Changes** without changing anything. This writes the web server's link rules, which WordPress can only do from the dashboard. An admin upload does not need it.
+
+Open the home page. The LexLab film plays as you scroll, and the menu (Events, Certifications, Research, People) sits at the top. Then open `/events/` and `/people/`. An address that is not on the site goes to the home page, and searches and archive pages, which the site does not use, show the LexLab home design with a proper "not found" status.
 
 ### 3.5 Point the address
 
@@ -75,7 +77,7 @@ Activate any other theme in **Appearance → Themes**. The pages the theme creat
 ## 4. How the content works
 
 - Each page of the site is a finished HTML page inside the theme, in `lexlab/site/pages/`. The WordPress Pages only tell WordPress which address shows which page.
-- So the text is **not edited in the WordPress page editor**. Changes, such as adding next semester's events, are made in the theme files, and the theme is uploaded again as a new version. LexLab makes these updates.
+- So the text is **not edited in the WordPress page editor**. Changes, such as adding next semester's events, are made in the theme files, and the theme is uploaded again as a new version. A new page in an update shows at its address straight away, and its WordPress Page is added the next time an administrator opens the dashboard. LexLab makes these updates.
 - For AI tools and search, every page also has a plain-text copy, at `/llms.txt` (an index) and `/<page>.md` (for example `/events.md`).
 
 ## 5. Questions
