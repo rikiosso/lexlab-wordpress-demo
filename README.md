@@ -64,7 +64,7 @@ It always creates one WordPress Page for each page of the site (118 pages, the h
 
 If you installed from the command line (WP-CLI) or by SFTP, first open wp-admin once, go to **Settings → Permalinks** and press **Save Changes** without changing anything. This writes the web server's link rules, which WordPress can only do from the dashboard. An admin upload does not need it.
 
-Open the home page. The LexLab film plays as you scroll, and the menu (Events, Certifications, Research, People) sits at the top. Then open `/events/` and `/people/`. An address that is not on the site goes to the home page, and searches and archive pages, which the site does not use, show the LexLab home design with a proper "not found" status.
+Open the home page. The LexLab film plays as you scroll, and the menu (Events, Certifications, Research, Accelerator, People) sits at the top. Then open `/events/` and `/people/`. An address that is not on the site goes to the home page, and searches and archive pages, which the site does not use, show the LexLab home design with a proper "not found" status.
 
 ### 3.5 Point the address
 
